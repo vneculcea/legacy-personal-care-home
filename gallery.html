@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · Legacy Personal Care Home</title>
+<meta name="description" content="Photos of daily life at Legacy Personal Care Home in Lawrenceville, Georgia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Legacy <span>Personal Care Home</span></a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <nav><ul id="menu">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#care">Care</a></li>
+      <li><a href="index.html#goals">Goals</a></li>
+      <li><a class="active" href="gallery.html">Gallery</a></li>
+      <li><a class="cta" href="index.html#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+  <section style="padding-top:64px">
+    <div class="wrap">
+      <p class="kicker">Life at Legacy</p>
+      <h1>Gallery</h1>
+      <p class="lead" style="max-width:34em">A glimpse of everyday life in our home. Tap any photo to see it larger.</p>
+
+      <div class="filters" role="group" aria-label="Filter photos">
+        <button class="on" data-f="all">All</button>
+        <button data-f="together">Together</button>
+        <button data-f="outdoors">Outdoors</button>
+        <button data-f="home">Our home</button>
+      </div>
+
+      <div class="masonry" id="grid">
+        <figure data-cat="outdoors together"><img src="images/garden.jpg" alt="Residents and staff in the strawberry garden"><figcaption>In the garden</figcaption></figure>
+        <figure data-cat="together"><img src="images/reading.jpg" alt="A couple reading a book together"><figcaption>Reading together</figcaption></figure>
+        <figure data-cat="together outdoors"><img src="images/party.jpg" alt="Residents celebrating with visiting children"><figcaption>A visit from the kids</figcaption></figure>
+        <figure data-cat="home"><img src="images/livingroom.jpg" alt="The living room with a fireplace"><figcaption>The living room</figcaption></figure>
+        <figure data-cat="outdoors together"><img src="images/porch.jpg" alt="Residents playing cards on the porch"><figcaption>Cards on the porch</figcaption></figure>
+        <figure data-cat="together"><img src="images/friends.jpg" alt="An elderly couple sharing a moment"><figcaption>Good company</figcaption></figure>
+        <figure data-cat="outdoors"><img src="images/geese.jpg" alt="Residents relaxing on a bench with geese nearby"><figcaption>Relaxing outdoors</figcaption></figure>
+        <figure data-cat="together"><img src="images/cover.jpg" alt="A grandmother hugging her grandson"><figcaption>Family</figcaption></figure>
+      </div>
+
+      <div style="text-align:center;margin-top:48px">
+        <a class="btn btn-solid" href="index.html#contact">Schedule a visit</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Legacy Personal Care Home · Lawrenceville, GA</div>
+    <div><a href="tel:6783762604" style="text-decoration:none">678-376-2604</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous">‹</button>
+  <img id="lbimg" alt="">
+  <p id="lbcap"></p>
+  <button class="next" aria-label="Next">›</button>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10));
+
+  const figs = [...document.querySelectorAll('#grid figure')];
+  document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b));
+    figs.forEach(f => f.classList.toggle('hide', b.dataset.f !== 'all' && !f.dataset.cat.includes(b.dataset.f)));
+  }));
+
+  const lb = document.getElementById('lb'), img = document.getElementById('lbimg'), cap = document.getElementById('lbcap');
+  let list = [], idx = 0;
+  const show = i => { idx = (i + list.length) % list.length; const f = list[idx]; img.src = f.querySelector('img').src; img.alt = f.querySelector('img').alt; cap.textContent = f.querySelector('figcaption').textContent; };
+  figs.forEach(f => f.addEventListener('click', () => { list = figs.filter(x => !x.classList.contains('hide')); show(list.indexOf(f)); lb.classList.add('open'); }));
+  lb.querySelector('.x').onclick = () => lb.classList.remove('open');
+  lb.querySelector('.prev').onclick = e => { e.stopPropagation(); show(idx - 1); };
+  lb.querySelector('.next').onclick = e => { e.stopPropagation(); show(idx + 1); };
+  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') lb.classList.remove('open');
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+</script>
+</body>
+</html>

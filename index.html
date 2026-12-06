@@ -4,331 +4,284 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Legacy Personal Care Home · Lawrenceville, GA</title>
-<meta name="description" content="Legacy Personal Care Home in Lawrenceville, Georgia — a licensed, activity-oriented personal care home offering 24-hour oversight and a 5 to 1 client-to-staff ratio.">
+<meta name="description" content="Legacy Personal Care Home in Lawrenceville, Georgia — a licensed, activity-oriented personal care home with 24-hour oversight and a 5 to 1 client-to-staff ratio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --green:#2f5d4a; --green-dark:#21443a; --sage:#6f9a86; --cream:#f6f0df; --cream-2:#ece3c8;
-    --ink:#2a2a26; --muted:#5d5c54; --gold:#b8913f;
-    --serif:"Cormorant Garamond",Georgia,serif; --sans:"Source Sans 3",system-ui,sans-serif;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:var(--sans);color:var(--ink);background:#fffdf7;line-height:1.65;font-size:18px}
-  img{max-width:100%;display:block}
-  a{color:var(--green)}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-
-  /* Nav */
-  header.nav{position:sticky;top:0;z-index:20;background:rgba(255,253,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--cream-2)}
-  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--green-dark);text-decoration:none;line-height:1}
-  .brand small{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-  nav ul{list-style:none;display:flex;gap:26px;margin:0;padding:0}
-  nav a{text-decoration:none;color:var(--ink);font-size:.95rem}
-  nav a:hover{color:var(--green)}
-  .menu-btn{display:none;background:none;border:1px solid var(--cream-2);border-radius:6px;padding:6px 10px;font-size:1rem}
-
-  /* Hero */
-  .hero{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;overflow:hidden}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
-  .eyebrow{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#cfe2d8;margin:0 0 14px}
-  .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,5vw,4rem);line-height:1.05;margin:0 0 18px}
-  .hero h1 em{color:#f3dc9c;font-style:italic}
-  .hero p.lead{font-size:1.15rem;color:#e7efe9;max-width:34em;margin:0 0 30px}
-  .btn{display:inline-block;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem}
-  .btn-gold{background:#f3dc9c;color:var(--green-dark)}
-  .btn-ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff;margin-left:10px}
-  .hero-img{border-radius:200px 200px 16px 16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3);aspect-ratio:4/5}
-  .hero-img img{width:100%;height:100%;object-fit:cover}
-
-  /* Sections */
-  section{padding:88px 0}
-  .alt{background:var(--cream)}
-  h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,3.6vw,2.8rem);color:var(--green-dark);margin:0 0 18px;line-height:1.15}
-  .kicker{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 10px}
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-  .photo{border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(33,68,58,.15)}
-  .photo img{width:100%;height:100%;object-fit:cover}
-  .stats{display:flex;gap:18px;margin-top:28px;flex-wrap:wrap}
-  .stat{background:#fff;border:1px solid var(--cream-2);border-radius:12px;padding:16px 20px;min-width:140px}
-  .stat b{display:block;font-family:var(--serif);font-size:2rem;color:var(--green);line-height:1}
-  .stat span{font-size:.9rem;color:var(--muted)}
-
-  .mission{text-align:center;max-width:820px;margin:0 auto}
-  .mission blockquote{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.4;color:var(--green-dark);margin:0 0 20px;font-style:italic}
-  .mission p{color:var(--muted)}
-
-  .cards{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
-  .card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--cream-2);display:flex;flex-direction:column}
-  .card .img{aspect-ratio:16/9;overflow:hidden}
-  .card .img img{width:100%;height:100%;object-fit:cover}
-  .card .body{padding:28px 30px 32px}
-  .card h3{font-family:var(--serif);font-size:1.8rem;margin:0 0 12px;color:var(--green-dark);font-weight:600}
-  .card ul{margin:0;padding-left:20px}
-  .card li{margin:6px 0}
-
-  .goals{background:var(--green);color:#fff}
-  .goals h2{color:#fff}
-  .goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
-  .goal{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:28px}
-  .goal .n{font-family:var(--serif);font-size:2.4rem;color:#f3dc9c;line-height:1}
-  .goal p{margin:10px 0 0;color:#e7efe9}
-
-  .anna .photo{aspect-ratio:4/3}
-  .badge{display:inline-block;background:var(--cream);color:var(--green-dark);border-radius:999px;padding:4px 14px;font-size:.85rem;font-weight:600;margin-bottom:14px}
-
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px;margin-top:36px}
-  .gallery button{padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#ddd}
-  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-  .gallery button:hover img{transform:scale(1.04)}
-  .g-wide{grid-column:span 2}.g-tall{grid-row:span 2}
-
-  .brochure{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:32px}
-  .brochure button{padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4;background:#ddd}
-  .brochure img{width:100%;height:100%;object-fit:cover}
-
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:20px}
-  .contact-card{background:#fff;border:1px solid var(--cream-2);border-radius:16px;padding:32px}
-  .contact-card dt{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:18px}
-  .contact-card dt:first-child{margin-top:0}
-  .contact-card dd{margin:4px 0 0;font-size:1.15rem}
-  .contact-card a{text-decoration:none;font-weight:600}
-  .map{border-radius:16px;overflow:hidden;border:1px solid var(--cream-2);min-height:320px}
-  .map iframe{width:100%;height:100%;min-height:320px;border:0}
-
-  footer{background:var(--green-dark);color:#cfe2d8;padding:40px 0;font-size:.92rem}
-  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  footer q{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:#fff}
-
-  /* Lightbox */
-  .lb{position:fixed;inset:0;background:rgba(10,20,16,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:30px}
-  .lb.open{display:flex}
-  .lb img{max-height:88vh;max-width:92vw;border-radius:8px}
-  .lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;font-size:2rem;width:54px;height:54px;border-radius:50%;cursor:pointer}
-  .lb .x{top:20px;right:20px}.lb .prev{left:20px}.lb .next{right:20px}
-
-  @media (max-width:860px){
-    nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:#fffdf7;flex-direction:column;padding:16px 24px;gap:14px;border-bottom:1px solid var(--cream-2)}
-    nav ul.open{display:flex}
-    .menu-btn{display:block}
-    .hero .wrap,.split,.cards,.contact-grid{grid-template-columns:1fr}
-    .hero-img{max-width:420px}
-    .goal-grid{grid-template-columns:1fr}
-    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
-    .brochure{grid-template-columns:repeat(3,1fr)}
-    section{padding:64px 0}
-    .btn-ghost{margin:10px 0 0}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Legacy<small>Personal Care Home</small></a>
-    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <a class="brand" href="index.html">Legacy <span>Personal Care Home</span></a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
     <nav><ul id="menu">
       <li><a href="#about">About</a></li>
-      <li><a href="#services">Services</a></li>
+      <li><a href="#care">Care</a></li>
       <li><a href="#goals">Goals</a></li>
-      <li><a href="#director">Our Director</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a class="cta" href="#contact">Contact</a></li>
     </ul></nav>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero" style="padding:0">
+<main>
+  <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Lawrenceville, Georgia</p>
-        <h1>Caring for <em>Mind, Body &amp; Spirit</em></h1>
-        <p class="lead">Legacy Personal Care Home is an activity-oriented personal care program offering a true family environment, 24-hour watchful oversight, and the individual attention your loved one deserves.</p>
-        <a class="btn btn-gold" href="#contact">Schedule a visit</a>
-        <a class="btn btn-ghost" href="tel:6783762604">Call 678-376-2604</a>
+        <p class="kicker">Lawrenceville, Georgia</p>
+        <h1>Caring for <em>mind, body&nbsp;&amp;&nbsp;spirit</em></h1>
+        <p class="lead">A licensed, activity-oriented personal care home with the warmth of a family, 24-hour watchful oversight, and the individual attention your loved one deserves.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#contact">Schedule a visit</a>
+          <a class="btn btn-line" href="tel:6783762604">Call 678-376-2604</a>
+        </div>
+        <div class="facts">
+          <div><b>5:1</b><span>Residents per staff</span></div>
+          <div><b>24/7</b><span>Watchful oversight</span></div>
+          <div><b>26 yrs</b><span>Director's experience</span></div>
+        </div>
       </div>
-      <div class="hero-img"><img src="images/cover.jpg" alt="A smiling grandmother hugging her grandson outdoors"></div>
+      <div class="hero-img"><img src="images/cover.jpg" alt="A smiling grandmother hugging her grandson"></div>
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap split">
+  <section id="about" class="tint">
+    <div class="wrap about">
+      <div class="img"><img src="images/livingroom.jpg" alt="Warm living room with a fireplace"></div>
       <div>
         <p class="kicker">From our family to yours</p>
         <h2>A home, not an institution</h2>
-        <p>Legacy Personal Care Home offers a family environment where a 5 to 1 client-per-staff ratio allows our team to provide personalized care and individual attention to every resident.</p>
-        <p>Residents receive 24-hour watchful oversight, along with a variety of supportive services including personal care assistance, medication management, health-related services, and socialization and leisure activities.</p>
-        <p>Through supervision and assistance with physical and mental stimulation, our dedicated team can maintain or improve each resident's level of functioning — allowing them to remain healthy and enjoy their golden years.</p>
-        <div class="stats">
-          <div class="stat"><b>5 : 1</b><span>Residents per staff</span></div>
-          <div class="stat"><b>24/7</b><span>Watchful oversight</span></div>
-          <div class="stat"><b>Licensed</b><span>State-regulated facility</span></div>
+        <p class="lead">Our small, family environment — one staff member for every five residents — lets us give truly personalized care.</p>
+        <div class="more" id="aboutMore">
+          <p>Residents receive 24-hour watchful oversight along with a variety of supportive services, including personal care assistance, medication management, health-related services, and socialization and leisure activities.</p>
+          <p>Through supervision and assistance with physical and mental stimulation, our dedicated team can maintain or improve each resident's level of functioning — allowing them to remain healthy and enjoy their golden years.</p>
+          <p>All people, regardless of age, have the same basic human needs. People who are vulnerable due to disability or general frailty can still achieve the highest level of life satisfaction in a residential setting and a community environment.</p>
         </div>
+        <button class="link-btn" data-toggle="aboutMore" aria-expanded="false"><span class="lbl">Read more</span> <span class="chev">⌄</span></button>
       </div>
-      <div class="photo" style="aspect-ratio:4/3"><img src="images/livingroom.jpg" alt="Warm living room with a fireplace and comfortable sofas"></div>
     </div>
   </section>
 
-  <section class="alt">
-    <div class="wrap mission">
-      <p class="kicker">Our mission</p>
-      <blockquote>“Legacy Personal Care is dedicated to creating an environment that facilitates continuous quality care for your loved one.”</blockquote>
-      <p>All people, regardless of age, have the same basic human needs. When advanced age and health impairment occur, a modified physical and humane environment becomes necessary for those needs to be met. People who are vulnerable due to disability or general frailty can achieve the highest level of life satisfaction in a residential setting and a community environment.</p>
-    </div>
-  </section>
-
-  <section id="services">
+  <section id="care">
     <div class="wrap">
       <p class="kicker">What we offer</p>
-      <h2>Services &amp; activities</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="img"><img src="images/friends.jpg" alt="Elderly couple sharing a quiet moment" style="object-position:center 30%"></div>
-          <div class="body">
-            <h3>Services</h3>
-            <ul>
-              <li>Respite care</li>
-              <li>Therapeutic range-of-motion exercise program</li>
+      <h2>Care &amp; daily life</h2>
+      <p class="lead">Tap a topic to see the details.</p>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="services">Services</button>
+        <button role="tab" aria-selected="false" data-tab="activities">Activities</button>
+      </div>
+
+      <div class="panel show" id="services">
+        <div class="acc">
+          <div class="acc-item"><button aria-expanded="false">Personal care &amp; daily living <span class="plus"></span></button>
+            <div class="acc-body"><ul>
               <li>Assistance with daily living activities by First Aid/CPR trained staff</li>
+              <li>Therapeutic range-of-motion exercise program</li>
+              <li>Respite care</li>
+            </ul></div></div>
+          <div class="acc-item"><button aria-expanded="false">Health &amp; medication <span class="plus"></span></button>
+            <div class="acc-body"><ul>
               <li>Monitoring of medication intake</li>
-              <li>Personal laundry and housekeeping</li>
-              <li>Referrals to service agencies, when appropriate</li>
-              <li>Transportation</li>
-              <li>Personalized home-cooked meals</li>
               <li>Coordination among family, personal physician and health-care professionals to ensure medical care compliance and continuous quality care</li>
-            </ul>
-          </div>
-        </article>
-        <article class="card">
-          <div class="img"><img src="images/porch.jpg" alt="Residents playing cards together at a table on the porch"></div>
-          <div class="body">
-            <h3>Activities</h3>
-            <ul>
+              <li>Referrals to service agencies, when appropriate</li>
+            </ul></div></div>
+          <div class="acc-item"><button aria-expanded="false">Meals &amp; household <span class="plus"></span></button>
+            <div class="acc-body"><ul>
+              <li>Personalized home-cooked meals</li>
+              <li>Personal laundry</li>
+              <li>Housekeeping</li>
+            </ul></div></div>
+          <div class="acc-item"><button aria-expanded="false">Transportation <span class="plus"></span></button>
+            <div class="acc-body"><ul>
+              <li>Transportation for residents</li>
+            </ul></div></div>
+        </div>
+        <div class="img"><img src="images/friends.jpg" alt="An elderly couple sharing a quiet moment" style="object-position:center 25%"></div>
+      </div>
+
+      <div class="panel" id="activities">
+        <div class="acc">
+          <div class="acc-item"><button aria-expanded="false">Staying active <span class="plus"></span></button>
+            <div class="acc-body"><ul>
               <li>Daily exercise class</li>
+              <li>Outings</li>
+            </ul></div></div>
+          <div class="acc-item"><button aria-expanded="false">Games, hobbies &amp; the arts <span class="plus"></span></button>
+            <div class="acc-body"><ul>
               <li>Special interest and hobby groups</li>
               <li>Individual and group games</li>
               <li>Music, arts, movies, television and dancing</li>
-              <li>Outings</li>
+            </ul></div></div>
+          <div class="acc-item"><button aria-expanded="false">Learning &amp; conversation <span class="plus"></span></button>
+            <div class="acc-body"><ul>
               <li>Opportunity for a continuing learning environment</li>
               <li>Readings and discussions of current events</li>
               <li>A stimulating social environment</li>
-            </ul>
-          </div>
-        </article>
+            </ul></div></div>
+        </div>
+        <div class="img"><img src="images/porch.jpg" alt="Residents playing cards on the porch"></div>
       </div>
     </div>
   </section>
 
-  <section id="goals" class="goals">
+  <section class="tint">
+    <div class="wrap narrow mission">
+      <blockquote>“Legacy Personal Care is dedicated to creating an environment that facilitates continuous quality care for your loved one.”</blockquote>
+    </div>
+  </section>
+
+  <section id="goals">
     <div class="wrap">
-      <p class="kicker" style="color:#f3dc9c">What guides us</p>
+      <p class="kicker">What guides us</p>
       <h2>Our goals</h2>
       <div class="goal-grid">
-        <div class="goal"><div class="n">01</div><p>To support and enhance the independence of each resident.</p></div>
-        <div class="goal"><div class="n">02</div><p>To comfort families and caregivers by strengthening their support system and providing a continuity of care for their loved ones.</p></div>
-        <div class="goal"><div class="n">03</div><p>To delay or prevent institutionalization by offering alternative quality care.</p></div>
+        <button class="goal" aria-expanded="false">
+          <span class="n">01</span><h3>Independence</h3>
+          <div class="detail">To support and enhance the independence of each resident.</div>
+          <span class="hint">Learn more +</span>
+        </button>
+        <button class="goal" aria-expanded="false">
+          <span class="n">02</span><h3>Family support</h3>
+          <div class="detail">To comfort families and caregivers by strengthening their support system and providing a continuity of care for their loved ones.</div>
+          <span class="hint">Learn more +</span>
+        </button>
+        <button class="goal" aria-expanded="false">
+          <span class="n">03</span><h3>Quality alternative</h3>
+          <div class="detail">To delay or prevent institutionalization by offering alternative quality care.</div>
+          <span class="hint">Learn more +</span>
+        </button>
       </div>
     </div>
   </section>
 
-  <section id="director" class="anna">
-    <div class="wrap split">
-      <div class="photo"><img src="images/geese.jpg" alt="Two residents relaxing on a bench outdoors with geese nearby"></div>
+  <section class="tint">
+    <div class="wrap">
+      <div class="director">
+        <div class="avatar"><img src="images/geese.jpg" alt="Residents relaxing outdoors"></div>
+        <div>
+          <p class="kicker" style="margin-bottom:4px">Meet our director</p>
+          <h2 style="margin-bottom:0">Anna Khokhlan</h2>
+          <span class="tag">Certified Medical Nurse</span>
+          <p class="lead" style="margin:0">Anna has 26 years of experience in personal care homes and mental health facilities.</p>
+          <div class="more" id="annaMore">
+            <p style="margin:14px 0 0">She wants to assure you that Legacy Personal Care Home will have your loved ones' best interest at heart, and that we will continue to give the great care your loved ones deserve.</p>
+          </div>
+          <button class="link-btn" data-toggle="annaMore" aria-expanded="false"><span class="lbl">A note from Anna</span> <span class="chev">⌄</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
+        <div><p class="kicker">Life at Legacy</p><h2 style="margin:0">Moments from our home</h2></div>
+        <a class="btn btn-line" href="gallery.html">View full gallery →</a>
+      </div>
+      <div class="teaser">
+        <a href="gallery.html"><img src="images/garden.jpg" alt="Residents in the garden"></a>
+        <a href="gallery.html"><img src="images/party.jpg" alt="Residents celebrating with visiting children"></a>
+        <a href="gallery.html"><img src="images/reading.jpg" alt="Couple reading together" style="object-position:center 20%"></a>
+        <a href="gallery.html"><img src="images/porch.jpg" alt="Card games on the porch"></a>
+        <a href="gallery.html"><img src="images/geese.jpg" alt="Relaxing outdoors"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="tint">
+    <div class="wrap contact">
       <div>
-        <p class="kicker">Meet our director</p>
-        <h2>Anna Khokhlan</h2>
-        <span class="badge">Certified Medical Nurse</span>
-        <p>Anna has 26 years of experience in personal care homes and mental health facilities. She wants to assure you that Legacy Personal Care Home will have your loved ones' best interest at heart, and that we will continue to give the great care your loved ones deserve.</p>
+        <p class="kicker">Get in touch</p>
+        <h2>Come visit us</h2>
+        <p class="lead">We'd love to show you our home and answer any questions about care for your loved one.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <a class="btn btn-solid" href="tel:6783762604">Call us</a>
+          <button class="btn btn-line" id="mapBtn" aria-expanded="false">Show map</button>
+        </div>
       </div>
+      <dl>
+        <dt>Address</dt><dd>174 McConnel Dr.<br>Lawrenceville, GA 30045</dd>
+        <dt>Phone</dt><dd><a href="tel:6783762604">678-376-2604</a></dd>
+        <dt>Cell</dt><dd><a href="tel:4045691150">404-569-1150</a></dd>
+        <dt>Director</dt><dd>Anna Khokhlan</dd>
+      </dl>
     </div>
-  </section>
-
-  <section id="gallery" class="alt">
-    <div class="wrap">
-      <p class="kicker">Life at Legacy</p>
-      <h2>Gallery</h2>
-      <div class="gallery" id="gal">
-        <button class="g-wide g-tall"><img src="images/garden.jpg" alt="Residents and staff in the strawberry garden"></button>
-        <button class="g-wide"><img src="images/party.jpg" alt="Residents and visiting children celebrating together"></button>
-        <button><img src="images/reading.jpg" alt="Couple reading a book together" style="object-position:center 20%"></button>
-        <button><img src="images/porch.jpg" alt="Card games on the porch"></button>
-        <button class="g-wide"><img src="images/geese.jpg" alt="Residents relaxing outdoors with geese"></button>
-        <button><img src="images/livingroom.jpg" alt="The living room"></button>
-        <button><img src="images/friends.jpg" alt="An elderly couple" style="object-position:center 20%"></button>
-      </div>
-
-      <h3 style="font-family:var(--serif);font-size:1.7rem;color:var(--green-dark);margin:64px 0 4px">Our brochure</h3>
-      <p style="color:var(--muted);margin:0">Tap any page to view it larger.</p>
-      <div class="brochure" id="bro">
-        <button><img loading="lazy" src="images/brochure/IMG_3893.jpg" alt="Brochure cover"></button>
-        <button><img loading="lazy" src="images/brochure/IMG_3884.jpg" alt="Brochure: The Center"></button>
-        <button><img loading="lazy" src="images/brochure/IMG_3885.jpg" alt="Brochure: Activities"></button>
-        <button><img loading="lazy" src="images/brochure/IMG_3886.jpg" alt="Brochure: Services"></button>
-        <button><img loading="lazy" src="images/brochure/IMG_3887.jpg" alt="Brochure: Services continued"></button>
-        <button><img loading="lazy" src="images/brochure/IMG_3888.jpg" alt="Brochure: Goals"></button>
-        <button><img loading="lazy" src="images/brochure/IMG_3889.jpg" alt="Brochure: Mission"></button>
-        <button><img loading="lazy" src="images/brochure/IMG_3890.jpg" alt="Brochure: Mission continued"></button>
-        <button><img loading="lazy" src="images/brochure/IMG_3891.jpg" alt="Brochure: Meet Anna"></button>
-        <button><img loading="lazy" src="images/brochure/IMG_3892.jpg" alt="Brochure: Contact"></button>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <p class="kicker">Get in touch</p>
-      <h2>Visit or call us</h2>
-      <p style="color:var(--muted);max-width:40em">We'd love to show you our home and answer any questions about care for your loved one.</p>
-      <div class="contact-grid">
-        <dl class="contact-card">
-          <dt>Address</dt><dd>174 McConnel Dr.<br>Lawrenceville, GA 30045</dd>
-          <dt>Phone</dt><dd><a href="tel:6783762604">678-376-2604</a></dd>
-          <dt>Cell</dt><dd><a href="tel:4045691150">404-569-1150</a></dd>
-          <dt>Director</dt><dd>Anna Khokhlan, Certified Medical Nurse</dd>
-        </dl>
-        <div class="map"><iframe loading="lazy" title="Map to Legacy Personal Care Home" src="https://www.google.com/maps?q=174+McConnel+Dr,+Lawrenceville,+GA+30045&output=embed"></iframe></div>
-      </div>
+    <div class="wrap" style="margin-top:32px">
+      <div class="map-wrap" id="map"></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div><strong style="color:#fff">Legacy Personal Care Home</strong><br>A licensed facility operating according to state regulations.<br>© <span id="yr"></span> Legacy Personal Care Home</div>
-    <div style="max-width:360px;text-align:right"><q>With the ancient is wisdom, and in length of days understanding.</q><br>— Job 12:12</div>
+    <div>© <span id="yr"></span> Legacy Personal Care Home · A licensed facility operating according to state regulations.</div>
+    <div><q>With the ancient is wisdom, and in length of days understanding.</q> — Job 12:12</div>
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true">
-  <button class="x" aria-label="Close">×</button>
-  <button class="prev" aria-label="Previous">‹</button>
-  <img id="lbimg" alt="">
-  <button class="next" aria-label="Next">›</button>
-</div>
-
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10));
   document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
-  const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
-  let set = [], idx = 0;
-  function show(i){ idx = (i + set.length) % set.length; lbimg.src = set[idx].src; lbimg.alt = set[idx].alt; }
-  ['gal','bro'].forEach(id => {
-    const imgs = [...document.querySelectorAll('#'+id+' img')];
-    imgs.forEach((img,i) => img.parentElement.addEventListener('click', () => { set = imgs; show(i); lb.classList.add('open'); }));
+
+  // Read-more toggles
+  document.querySelectorAll('[data-toggle]').forEach(btn => {
+    const box = document.getElementById(btn.dataset.toggle), lbl = btn.querySelector('.lbl'), orig = lbl.textContent;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open);
+      box.classList.toggle('open', open);
+      box.style.maxHeight = open ? box.scrollHeight + 'px' : 0;
+      lbl.textContent = open ? 'Show less' : orig;
+    });
   });
-  lb.querySelector('.x').onclick = () => lb.classList.remove('open');
-  lb.querySelector('.prev').onclick = e => { e.stopPropagation(); show(idx-1); };
-  lb.querySelector('.next').onclick = e => { e.stopPropagation(); show(idx+1); };
-  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
-  document.addEventListener('keydown', e => {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') lb.classList.remove('open');
-    if (e.key === 'ArrowLeft') show(idx-1);
-    if (e.key === 'ArrowRight') show(idx+1);
+
+  // Accordions (one open at a time per list; first item open by default)
+  const setItem = (item, open) => {
+    const b = item.querySelector('button'), body = item.querySelector('.acc-body');
+    b.setAttribute('aria-expanded', open);
+    body.style.maxHeight = open ? body.scrollHeight + 'px' : 0;
+  };
+  document.querySelectorAll('.acc').forEach(acc => {
+    const items = [...acc.querySelectorAll('.acc-item')];
+    items.forEach(item => item.querySelector('button').addEventListener('click', () => {
+      const wasOpen = item.querySelector('button').getAttribute('aria-expanded') === 'true';
+      items.forEach(i => setItem(i, false));
+      if (!wasOpen) setItem(item, true);
+    }));
+  });
+  const openFirst = panel => { const first = panel.querySelector('.acc-item'); if (first) setItem(first, true); };
+  openFirst(document.getElementById('services'));
+
+  // Tabs
+  const tabs = document.querySelectorAll('[data-tab]');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { x.setAttribute('aria-selected', x === t); document.getElementById(x.dataset.tab).classList.toggle('show', x === t); });
+    const panel = document.getElementById(t.dataset.tab);
+    if (!panel.querySelector('.acc-item button[aria-expanded="true"]')) openFirst(panel);
+  }));
+
+  // Goal cards
+  document.querySelectorAll('.goal').forEach(g => g.addEventListener('click', () => {
+    const open = g.getAttribute('aria-expanded') !== 'true', d = g.querySelector('.detail');
+    g.setAttribute('aria-expanded', open);
+    d.style.maxHeight = open ? d.scrollHeight + 'px' : 0;
+    g.querySelector('.hint').textContent = open ? 'Show less −' : 'Learn more +';
+  }));
+
+  // Map (loads only when opened)
+  const mapBtn = document.getElementById('mapBtn'), map = document.getElementById('map');
+  mapBtn.addEventListener('click', () => {
+    if (!map.firstChild) map.innerHTML = '<iframe loading="lazy" title="Map to Legacy Personal Care Home" src="https://www.google.com/maps?q=174+McConnel+Dr,+Lawrenceville,+GA+30045&output=embed"></iframe>';
+    const open = !map.classList.contains('open');
+    map.classList.toggle('open', open);
+    mapBtn.textContent = open ? 'Hide map' : 'Show map';
+    mapBtn.setAttribute('aria-expanded', open);
   });
 </script>
 </body>
