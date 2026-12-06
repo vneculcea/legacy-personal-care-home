@@ -3,98 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gallery · Legacy Personal Care Home</title>
-<meta name="description" content="Photos of daily life at Legacy Personal Care Home in Lawrenceville, Georgia.">
+<title>Gallery | Legacy Personal Care Home, Lawrenceville GA</title>
+<meta name="description" content="Photos of everyday life at Legacy Personal Care Home in Lawrenceville, Georgia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="nav" id="nav">
+<div class="topbar">
   <div class="wrap">
-    <a class="brand" href="index.html">Legacy <span>Personal Care Home</span></a>
-    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
-    <nav><ul id="menu">
+    <div class="left">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=174+McConnel+Dr,+Lawrenceville,+GA+30045" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg>174 McConnel Dr., Lawrenceville, GA 30045</a>
+      <span style="display:inline-flex;align-items:center;gap:8px"><svg class="i" style="width:16px;height:16px;color:var(--gold-2)"><use href="#i-shield"/></svg>Licensed personal care home</span>
+    </div>
+    <div class="right">
+      <a href="tel:6783762604"><svg class="i"><use href="#i-phone"/></svg>678-376-2604</a>
+      <a href="tel:4045691150"><svg class="i"><use href="#i-mobile"/></svg>404-569-1150</a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Legacy Personal Care Home — home">
+      <span class="mark"><svg class="i"><use href="#i-leaf"/></svg></span>
+      <span><b>Legacy</b><small>Personal Care Home</small></span>
+    </a>
+    <ul class="menu">
       <li><a href="index.html#about">About</a></li>
-      <li><a href="index.html#care">Care</a></li>
-      <li><a href="index.html#goals">Goals</a></li>
+      <li><a href="index.html#care">Care &amp; Services</a></li>
+      <li><a href="index.html#life">Daily Life</a></li>
       <li><a class="active" href="gallery.html">Gallery</a></li>
-      <li><a class="cta" href="index.html#contact">Contact</a></li>
-    </ul></nav>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="header-cta">
+      <a class="call-block" href="tel:6783762604">
+        <span class="ic"><svg class="i"><use href="#i-phone"/></svg></span>
+        <span><small>Call us today</small><b>678-376-2604</b></span>
+      </a>
+      <a class="btn btn-dark" href="index.html#contact">Schedule a Tour <svg class="i"><use href="#i-arrow"/></svg></a>
+      <button class="burger" aria-label="Menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
   </div>
 </header>
 
 <main>
-  <section style="padding-top:64px">
-    <div class="wrap">
-      <p class="kicker">Life at Legacy</p>
-      <h1>Gallery</h1>
-      <p class="lead" style="max-width:34em">A glimpse of everyday life in our home. Tap any photo to see it larger.</p>
+  <section class="page-hero">
+    <div class="wrap" style="position:relative;z-index:1">
+      <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Gallery</div>
+      <h1>Life at Legacy</h1>
+      <p class="lead">Gardens, porch-side card games, visits from family and quiet moments together — a glimpse of everyday life in our home.</p>
+    </div>
+  </section>
 
-      <div class="filters" role="group" aria-label="Filter photos">
-        <button class="on" data-f="all">All</button>
-        <button data-f="together">Together</button>
-        <button data-f="outdoors">Outdoors</button>
-        <button data-f="home">Our home</button>
+  <section style="padding-top:60px">
+    <div class="wrap">
+      <div class="pills filters" role="group" aria-label="Filter photos">
+        <button aria-selected="true" data-f="all">All photos</button>
+        <button aria-selected="false" data-f="together">Together</button>
+        <button aria-selected="false" data-f="outdoors">Outdoors</button>
+        <button aria-selected="false" data-f="home">Our home</button>
       </div>
 
       <div class="masonry" id="grid">
-        <figure data-cat="outdoors together"><img src="images/garden.jpg" alt="Residents and staff in the strawberry garden"><figcaption>In the garden</figcaption></figure>
-        <figure data-cat="together"><img src="images/reading.jpg" alt="A couple reading a book together"><figcaption>Reading together</figcaption></figure>
-        <figure data-cat="together outdoors"><img src="images/party.jpg" alt="Residents celebrating with visiting children"><figcaption>A visit from the kids</figcaption></figure>
-        <figure data-cat="home"><img src="images/livingroom.jpg" alt="The living room with a fireplace"><figcaption>The living room</figcaption></figure>
-        <figure data-cat="outdoors together"><img src="images/porch.jpg" alt="Residents playing cards on the porch"><figcaption>Cards on the porch</figcaption></figure>
-        <figure data-cat="together"><img src="images/friends.jpg" alt="An elderly couple sharing a moment"><figcaption>Good company</figcaption></figure>
-        <figure data-cat="outdoors"><img src="images/geese.jpg" alt="Residents relaxing on a bench with geese nearby"><figcaption>Relaxing outdoors</figcaption></figure>
-        <figure data-cat="together"><img src="images/cover.jpg" alt="A grandmother hugging her grandson"><figcaption>Family</figcaption></figure>
+        <figure class="reveal" data-cat="outdoors together"><img src="images/garden.jpg" alt="Residents and staff in the strawberry garden"><figcaption>In the garden</figcaption></figure>
+        <figure class="reveal" data-cat="together"><img src="images/reading.jpg" alt="A couple reading a book together"><figcaption>Reading together</figcaption></figure>
+        <figure class="reveal" data-cat="together outdoors"><img src="images/party.jpg" alt="Residents celebrating with visiting children"><figcaption>A visit from the kids</figcaption></figure>
+        <figure class="reveal" data-cat="home"><img src="images/livingroom.jpg" alt="The living room with a fireplace"><figcaption>The living room</figcaption></figure>
+        <figure class="reveal" data-cat="outdoors together"><img src="images/porch.jpg" alt="Residents playing cards on the porch"><figcaption>Cards on the porch</figcaption></figure>
+        <figure class="reveal" data-cat="together"><img src="images/friends.jpg" alt="An elderly couple sharing a moment"><figcaption>Good company</figcaption></figure>
+        <figure class="reveal" data-cat="outdoors"><img src="images/geese.jpg" alt="Residents relaxing on a bench with geese nearby"><figcaption>Relaxing outdoors</figcaption></figure>
+        <figure class="reveal" data-cat="together"><img src="images/cover.jpg" alt="A grandmother hugging her grandson"><figcaption>Family</figcaption></figure>
       </div>
 
-      <div style="text-align:center;margin-top:48px">
-        <a class="btn btn-solid" href="index.html#contact">Schedule a visit</a>
+      <div class="cta-band reveal" style="margin-top:70px">
+        <div><p class="eyebrow">See it in person</p><h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Come visit our home.</h2></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-gold" href="tel:6783762604"><svg class="i"><use href="#i-phone"/></svg>678-376-2604</a>
+          <a class="btn btn-ghost" href="index.html#contact">Schedule a Tour</a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="site">
   <div class="wrap">
-    <div>© <span id="yr"></span> Legacy Personal Care Home · Lawrenceville, GA</div>
-    <div><a href="tel:6783762604" style="text-decoration:none">678-376-2604</a></div>
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="index.html"><span class="mark"><svg class="i"><use href="#i-leaf"/></svg></span><span><b>Legacy</b><small>Personal Care Home</small></span></a>
+        <p class="about-f">A licensed, activity-oriented personal care home in Lawrenceville, Georgia — caring for mind, body &amp; spirit.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#care">Care &amp; services</a></li><li><a href="index.html#life">Daily life</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li></ul>
+      </div>
+      <div>
+        <h4>Care</h4>
+        <ul><li><a href="index.html#care">Personal care</a></li><li><a href="index.html#care">Respite care</a></li><li><a href="index.html#care">Health &amp; medication</a></li><li><a href="index.html#services">Meals &amp; housekeeping</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>174 McConnel Dr.<br>Lawrenceville, GA 30045</li>
+          <li><a href="tel:6783762604">Phone: 678-376-2604</a></li>
+          <li><a href="tel:4045691150">Cell: 404-569-1150</a></li>
+          <li>Director: Anna Khokhlan</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="yr"></span> Legacy Personal Care Home. All rights reserved.</span>
+      <em>“With the ancient is wisdom, and in length of days understanding.” — Job 12:12</em>
+    </div>
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true">
-  <button class="x" aria-label="Close">×</button>
-  <button class="prev" aria-label="Previous">‹</button>
-  <img id="lbimg" alt="">
-  <p id="lbcap"></p>
-  <button class="next" aria-label="Next">›</button>
+<div class="callbar">
+  <a href="tel:6783762604"><svg class="i"><use href="#i-phone"/></svg>Call</a>
+  <a href="index.html#contact"><svg class="i"><use href="#i-calendar"/></svg>Schedule a Tour</a>
 </div>
 
-<script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  const nav = document.getElementById('nav');
-  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10));
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+  <button class="prev" aria-label="Previous photo"><svg class="i"><use href="#i-left"/></svg></button>
+  <img id="lbimg" alt="">
+  <p id="lbcap"></p>
+  <button class="next" aria-label="Next photo"><svg class="i"><use href="#i-right"/></svg></button>
+</div>
 
-  const figs = [...document.querySelectorAll('#grid figure')];
-  document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b));
+<script src="site.js"></script>
+<script>
+  const figs = [...document.querySelectorAll('#grid figure')], fbtns = document.querySelectorAll('[data-f]');
+  fbtns.forEach(b => b.addEventListener('click', () => {
+    fbtns.forEach(x => x.setAttribute('aria-selected', x === b));
     figs.forEach(f => f.classList.toggle('hide', b.dataset.f !== 'all' && !f.dataset.cat.includes(b.dataset.f)));
   }));
-
   const lb = document.getElementById('lb'), img = document.getElementById('lbimg'), cap = document.getElementById('lbcap');
   let list = [], idx = 0;
   const show = i => { idx = (i + list.length) % list.length; const f = list[idx]; img.src = f.querySelector('img').src; img.alt = f.querySelector('img').alt; cap.textContent = f.querySelector('figcaption').textContent; };
-  figs.forEach(f => f.addEventListener('click', () => { list = figs.filter(x => !x.classList.contains('hide')); show(list.indexOf(f)); lb.classList.add('open'); }));
-  lb.querySelector('.x').onclick = () => lb.classList.remove('open');
+  const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+  figs.forEach(f => f.addEventListener('click', () => { list = figs.filter(x => !x.classList.contains('hide')); show(list.indexOf(f)); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }));
+  lb.querySelector('.x').onclick = close;
   lb.querySelector('.prev').onclick = e => { e.stopPropagation(); show(idx - 1); };
   lb.querySelector('.next').onclick = e => { e.stopPropagation(); show(idx + 1); };
-  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
   addEventListener('keydown', e => {
     if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') lb.classList.remove('open');
+    if (e.key === 'Escape') close();
     if (e.key === 'ArrowLeft') show(idx - 1);
     if (e.key === 'ArrowRight') show(idx + 1);
   });
